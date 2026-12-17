@@ -1,0 +1,25 @@
+{
+  "__version__": "1.0.6",
+  "general": {
+    "designResolution": {
+      "width": 720,
+      "height": 1280,
+      "fitWidth": true,
+      "fitHeight": false
+    }
+  },
+  "physics": {
+    "collisionGroups": [
+      {
+        "index": 1,
+        "name": "DEFAULT"
+      }
+    ],
+    "collisionMatrix": {
+      "0": 1,
+      "1": 1
+    }
+  },
+  "customLayers": [],
+  "script": {}
+}

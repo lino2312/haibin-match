@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>御宴消消乐</title>
+  <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="renderer" content="webkit"/>
+  <meta name="force-rendering" content="webkit"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="full-screen" content="yes"/>
+  <meta name="x5-fullscreen" content="true"/>
+  <meta name="360-fullscreen" content="true"/>
+  <meta name="x5-page-mode" content="app">
+  <link rel="stylesheet" type="text/css" href="<%= cssUrl %>"/>
+  <style>
+    html, body { margin:0; padding:0; width:100%; height:100%; background:#5c1a16; overflow:hidden; }
+    #splash {
+      position:fixed; inset:0; z-index:9999;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background: linear-gradient(180deg, #8b2a24 0%, #5c1a16 55%, #3a1010 100%);
+      color:#ffe6a8; font-family: "Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+      transition: opacity .45s ease;
+    }
+    #splash.hide { opacity:0; pointer-events:none; }
+    #splash .brand {
+      font-size: clamp(28px, 7vw, 42px); font-weight:700; letter-spacing:.12em;
+      text-shadow: 0 2px 0 #5a120c, 0 0 18px rgba(255,200,80,.35);
+      margin-bottom: 10px;
+    }
+    #splash .tip { font-size: 14px; opacity:.85; margin-bottom: 28px; }
+    #splash .bar {
+      width: min(70vw, 320px); height: 14px; border-radius: 8px;
+      background: rgba(0,0,0,.35); border: 1px solid rgba(255,214,120,.55);
+      overflow:hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,.45);
+    }
+    #splash .fill {
+      height:100%; width:8%;
+      background: linear-gradient(90deg, #d4a017, #ffe29a 55%, #f0c14a);
+      transition: width .25s ease;
+    }
+    #splash .pct { margin-top: 10px; font-size: 13px; opacity:.9; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="brand">御宴消消乐</div>
+    <div class="tip">宫门开启中…</div>
+    <div class="bar"><div class="fill" id="splashFill"></div></div>
+    <div class="pct" id="splashPct">1%</div>
+  </div>
+  <div id="GameDiv" cc_exact_fit_screen="true">
+    <div id="Cocos3dGameContainer">
+      <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+    </div>
+  </div>
+  <%- include(cocosTemplate, {}) %>
+  <script>
+    (function () {
+      var fill = document.getElementById('splashFill');
+      var pct = document.getElementById('splashPct');
+      var splash = document.getElementById('splash');
+      var p = 1, done = false;
+      var tick = setInterval(function () {
+        if (done) return;
+        p = Math.min(92, p + (p < 40 ? 3 : p < 70 ? 1.5 : 0.4));
+        fill.style.width = p + '%';
+        pct.textContent = Math.floor(p) + '%';
+      }, 180);
+      function hide() {
+        if (done) return;
+        done = true;
+        clearInterval(tick);
+        fill.style.width = '100%';
+        pct.textContent = '100%';
+        setTimeout(function () {
+          splash.classList.add('hide');
+          setTimeout(function () { splash.remove(); }, 500);
+        }, 220);
+      }
+      window.__yuyanHideSplash = hide;
+      var tries = 0;
+      var wait = setInterval(function () {
+        tries++;
+        var ready = window.cc && cc.director && cc.director.getScene && cc.director.getScene();
+        if (ready || tries > 80) { clearInterval(wait); hide(); }
+      }, 200);
+    })();
+  </script>
+</body>
+</html>

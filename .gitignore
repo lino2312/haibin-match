@@ -1,0 +1,11 @@
+# Cocos Creator
+library/
+local/
+temp/
+build/
+profiles/
+.cocos-project.json
+
+# macOS metadata
+._*
+.DS_Store
